@@ -1,0 +1,22 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 5.1.7.1-backpatch-00001
+baseline: v5.1.7+backpatch.baseline
+fixes:
+  - cve: CVE-2023-45860
+    upstream_fix_url: https://github.com/hazelcast/hazelcast/commit/7f229f9a32914bc53a84344f3659aa8aeb36fe73
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2023-45860
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-hazelcast/compare/9034c1b~1...299157e
+    basis: adapted
+    artifacts:
+      - com.hazelcast:hazelcast
+      - com.hazelcast:hazelcast-sql
+    note: New in this release; ported onto 5.1.7; fixed at 5.1.7.1-backpatch-00001 (backpatch-hazelcast@9034c1b..299157e).
+tests:
+  commit: 299157efdb225e31dd38f5e1cea32f70f44381b7
+  command: mvn -B -T1 -pl hazelcast,hazelcast-sql,extensions/kafka -am -Dossindex.skip=true -Dtest=PlanExecutorTest,PlanCacheTest,TableResolverImplTest,FileSqlConnectorTest,ReadFilesPTest -Dsurefire.failIfNoSpecifiedTests=false -DfailIfNoTests=false -Dmaven.test.failure.ignore=true clean test
+  runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
+  report: hazelcast-5.1.7.1-backpatch-00001-tests.zip
+  report_sha256: 3ea80d7748801759623c4e9fe1d42be960ad79b4fc3e52e52cab1f14fb221ee6
+  result: pass
+  note: "33 tests at the patch commit, 0 of them skipped by the suite, 0 failed, 0 errors. Accepted verifier findings (Peter, 4: a): A, Central's sources jar carries shade-relocated sources not in the tree; C, the build-time GeneratedBuildProperties class differs, like generated sources."
