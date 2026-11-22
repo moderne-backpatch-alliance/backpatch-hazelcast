@@ -20,12 +20,14 @@ import com.hazelcast.core.HazelcastInstance;
 import com.hazelcast.core.LifecycleService;
 import com.hazelcast.jet.sql.impl.connector.SqlConnector;
 import com.hazelcast.jet.sql.impl.connector.SqlConnectorCache;
+import com.hazelcast.security.permission.ConnectorPermission;
 import com.hazelcast.spi.impl.NodeEngine;
 import com.hazelcast.sql.impl.QueryException;
 import com.hazelcast.sql.impl.schema.Mapping;
 import com.hazelcast.sql.impl.schema.MappingField;
 import com.hazelcast.sql.impl.schema.TableResolver.TableListener;
 import com.hazelcast.sql.impl.schema.view.View;
+import com.hazelcast.sql.impl.security.SqlSecurityContext;
 import com.hazelcast.test.HazelcastParallelClassRunner;
 import com.hazelcast.test.annotation.ParallelJVMTest;
 import com.hazelcast.test.annotation.QuickTest;
@@ -36,6 +38,10 @@ import org.junit.runner.RunWith;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
+import java.security.AccessControlException;
+import java.security.Permission;
+
+import static com.hazelcast.security.permission.ActionConstants.ACTION_READ;
 import static com.hazelcast.sql.impl.type.QueryDataType.INT;
 import static com.hazelcast.sql.impl.type.QueryDataType.OBJECT;
 import static java.util.Arrays.asList;
@@ -48,6 +54,8 @@ import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.ArgumentMatchers.isA;
 import static org.mockito.BDDMockito.given;
+import static org.mockito.Mockito.doThrow;
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
@@ -91,6 +99,26 @@ public class TableResolverImplTest {
     }
 
     // region mapping storage tests
+
+    @Test
+    public void when_noPermissionForResolve_then_throwsAndDoesNotResolveFields() {
+        // given
+        Mapping mapping = mapping();
+        Permission permission = ConnectorPermission.file("/tmp", ACTION_READ);
+        SqlSecurityContext securityContext = mock(SqlSecurityContext.class);
+
+        given(connectorCache.forType(mapping.type())).willReturn(connector);
+        given(connector.permissionsForResolve(mapping.options(), nodeEngine)).willReturn(singletonList(permission));
+        doThrow(new AccessControlException("expected test exception")).when(securityContext).checkPermission(permission);
+
+        // when
+        // then
+        assertThatThrownBy(() -> catalog.createMapping(mapping, false, false, securityContext))
+                .isInstanceOf(AccessControlException.class);
+        verify(connector, never()).resolveAndValidateFields(any(), any(), any());
+        verify(tableStorage, never()).putIfAbsent(anyString(), (Mapping) any());
+        verify(tableStorage, never()).put(anyString(), (Mapping) any());
+    }
 
     @Test
     public void when_createsInvalidMapping_then_throws() {

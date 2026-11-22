@@ -16,13 +16,18 @@
 
 package com.hazelcast.jet.impl.connector;
 
+import com.hazelcast.cluster.Address;
 import com.hazelcast.collection.IList;
+import com.hazelcast.function.SupplierEx;
 import com.hazelcast.jet.SimpleTestInClusterSupport;
 import com.hazelcast.jet.Util;
+import com.hazelcast.jet.core.ProcessorMetaSupplier;
+import com.hazelcast.jet.core.ProcessorSupplier;
 import com.hazelcast.jet.pipeline.BatchSource;
 import com.hazelcast.jet.pipeline.Pipeline;
 import com.hazelcast.jet.pipeline.Sinks;
 import com.hazelcast.jet.pipeline.Sources;
+import com.hazelcast.security.permission.ConnectorPermission;
 import com.hazelcast.test.annotation.ParallelJVMTest;
 import com.hazelcast.test.annotation.QuickTest;
 import org.junit.Before;
@@ -33,14 +38,18 @@ import org.junit.experimental.categories.Category;
 import java.io.File;
 import java.io.IOException;
 import java.io.Serializable;
+import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Objects;
+import java.util.stream.Stream;
 import java.util.stream.IntStream;
 
 import static com.hazelcast.jet.Util.entry;
+import static com.hazelcast.security.permission.ActionConstants.ACTION_READ;
+import static java.util.Collections.singletonList;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
@@ -61,6 +70,20 @@ public class ReadFilesPTest extends SimpleTestInClusterSupport {
         directory = createTempDirectory();
         list = instance().getList("writer");
         listJson = instance().getList("writerJson");
+    }
+
+    @Test
+    public void test_processorSupplierRequiresFileReadPermission() throws Exception {
+        String dir = directory.getPath();
+        ProcessorMetaSupplier metaSupplier = ReadFilesP.metaSupplier(dir, "*", false, false, path -> Stream.empty());
+        Address address = new Address("127.0.0.1", 5701);
+
+        ProcessorSupplier processorSupplier = metaSupplier.get(singletonList(address)).apply(address);
+
+        Field field = processorSupplier.getClass().getDeclaredField("simpleSupplier");
+        field.setAccessible(true);
+        SupplierEx<?> processorFn = (SupplierEx<?>) field.get(processorSupplier);
+        assertEquals(singletonList(ConnectorPermission.file(dir, ACTION_READ)), processorFn.permissions());
     }
 
     @Test
