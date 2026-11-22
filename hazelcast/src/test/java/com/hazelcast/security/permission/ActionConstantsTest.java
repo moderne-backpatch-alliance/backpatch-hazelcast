@@ -30,6 +30,7 @@ import com.hazelcast.flakeidgen.impl.FlakeIdGeneratorService;
 import com.hazelcast.map.impl.MapService;
 import com.hazelcast.multimap.impl.MultiMapService;
 import com.hazelcast.replicatedmap.impl.ReplicatedMapService;
+import com.hazelcast.scheduledexecutor.impl.DistributedScheduledExecutorService;
 import com.hazelcast.test.HazelcastSerialClassRunner;
 import com.hazelcast.test.annotation.QuickTest;
 import com.hazelcast.topic.impl.TopicService;
@@ -129,6 +130,14 @@ public class ActionConstantsTest {
 
         assertNotNull(permission);
         assertTrue(permission instanceof ExecutorServicePermission);
+    }
+
+    @Test
+    public void getPermission_ScheduledExecutor() {
+        Permission permission = ActionConstants.getPermission("foo", DistributedScheduledExecutorService.SERVICE_NAME);
+
+        assertNotNull(permission);
+        assertTrue(permission instanceof ScheduledExecutorPermission);
     }
 
     @Test
