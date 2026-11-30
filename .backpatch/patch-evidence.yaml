@@ -1,0 +1,21 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 5.5.0.1-backpatch-00001
+baseline: v5.5.0+backpatch.baseline
+fixes:
+  - cve: CVE-2026-107725
+    upstream_fix_url: https://github.com/hazelcast/hazelcast/commit/5d68f4828e2a914398a39f12fe11cafd335cefe0
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-107725
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-hazelcast/commit/5c293d8
+    basis: backport
+    artifacts:
+      - com.hazelcast:hazelcast
+    note: New in this release; ported onto 5.5.0; fixed at 5.5.0.1-backpatch-00001 (backpatch-hazelcast@5c293d8).
+tests:
+  commit: 5c293d848c703212f6acbec05384ede43cd247fb
+  command: mvn -B -T1 -pl hazelcast -am -Dcheckstyle.skip=true -Dspotbugs.skip=true -Dossindex.skip=true -Djacoco.skip=true -Dmaven.javadoc.skip=true -Denforcer.skip=true -Dlicense.skip=true -Dtest=com/hazelcast/security/**/*Test,com/hazelcast/aggregation/**/*Test,com/hazelcast/projection/**/*Test,ClientMapProjectSerializationTest -Dsurefire.failIfNoSpecifiedTests=false -DfailIfNoTests=false -Dmaven.test.failure.ignore=true clean test
+  runtime: openjdk version 17.0.8.1 2023-08-24 LTS, Apache Maven 3.9.16
+  report: hazelcast-5.5.0.1-backpatch-00001-tests.zip
+  report_sha256: 469172456760733bd1b68ac124d36a212ace7e5cc12f4ea698a9d04c329a83fa
+  result: pass
+  note: 304 tests at the patch commit, 3 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 17.0.8.1 (Central's 5.5.0 jar names Build-Jdk-Spec 17; its classes match 17.0.8.1's javac, not 17.0.16's). The suite is the hazelcast module's security, aggregation and projection test packages plus ClientMapProjectSerializationTest, not the whole module (several hours).
