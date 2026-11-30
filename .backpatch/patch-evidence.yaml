@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 4.2.8.1-backpatch-00003
+release: 4.2.8.1-backpatch-00004
 baseline: v4.2.8+backpatch.baseline
 fixes:
   - cve: CVE-2023-33265
@@ -26,12 +26,20 @@ fixes:
     basis: adapted
     artifacts:
       - com.hazelcast:hazelcast
-    note: New in this release; ported onto 4.2.8; fixed at 4.2.8.1-backpatch-00003 (backpatch-hazelcast@af895a3).
+    note: Carried from 4.2.8.1-backpatch-00003; ported onto 4.2.8; fixed at 4.2.8.1-backpatch-00003 (backpatch-hazelcast@af895a3).
+  - cve: CVE-2026-107725
+    upstream_fix_url: https://github.com/hazelcast/hazelcast/commit/5d68f4828e2a914398a39f12fe11cafd335cefe0
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-107725
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-hazelcast/commit/943ad1f
+    basis: backport
+    artifacts:
+      - com.hazelcast:hazelcast
+    note: New in this release; ported onto 4.2.8; fixed at 4.2.8.1-backpatch-00004 (backpatch-hazelcast@943ad1f).
 tests:
-  commit: af895a30a187a900c9dff98d2913ae22e5a66f6c
+  commit: 943ad1f9dc1b0ad0c57d5976a31b582bacc5c326
   command: mvn -B -T1 -pl hazelcast -am -Dossindex.skip=true -Dmaven.git.commit.id.plugin.version=4.0.5 -Dmaven.gitcommitid.skip=true -Dtest=com/hazelcast/security/**/*Test,com/hazelcast/client/protocol/**/*Test,com/hazelcast/client/impl/protocol/**/*Test,com/hazelcast/config/ConfigXmlGenerator*Test,com/hazelcast/client/aggregation/**/*Test,com/hazelcast/client/projection/**/*Test,com/hazelcast/client/cache/**/*Test,com/hazelcast/client/map/**/*Test,ExecutorServiceMessageTaskPermissionTest,DurableExecutorMessageTaskPermissionTest,ExecutorServicePermissionTest,DurableExecutorServicePermissionTest,ActionConstantsTest -Dsurefire.failIfNoSpecifiedTests=false -DfailIfNoTests=false -Dmaven.test.failure.ignore=true clean test
   runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
-  report: hazelcast-4.2.8.1-backpatch-00003-tests.zip
-  report_sha256: 2cfe0b7ed145656df55db30ad790084f2690d979106c47443ec6dac8fa0e8eba
+  report: hazelcast-4.2.8.1-backpatch-00004-tests.zip
+  report_sha256: f4392140b514ac1910c5f50b8a1a47b1ac93d2b9bc9f13a79638cb8ad631842a
   result: pass
-  note: 2586 tests at the patch commit, 124 of them skipped by the suite, 0 failed, 0 errors. Central's hazelcast 4.2.8 sources jar carries shade-relocated sources (jackson, snakeyaml) that are not in the tree, as at 00001.
+  note: 2589 tests at the patch commit, 124 of them skipped by the suite, 0 failed, 0 errors. Central's hazelcast 4.2.8 sources jar carries shade-relocated sources (jackson, snakeyaml) that are not in the tree, as at 00001.
