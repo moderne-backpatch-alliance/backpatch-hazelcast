@@ -217,6 +217,17 @@ public class ProxyServiceImpl
     }
 
     @Override
+    public boolean existsDistributedObject(String serviceName, String objectId) {
+        checkServiceNameNotNull(serviceName);
+
+        ProxyRegistry registry = registries.get(serviceName);
+        if (registry == null) {
+            return false;
+        }
+        return registry.existsDistributedObject(objectId);
+    }
+
+    @Override
     public Collection<DistributedObject> getAllDistributedObjects() {
         Collection<DistributedObject> result = new LinkedList<>();
         for (ProxyRegistry registry : registries.values()) {
