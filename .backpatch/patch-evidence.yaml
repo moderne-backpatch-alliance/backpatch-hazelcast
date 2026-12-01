@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 5.5.0.1-backpatch-00001
+release: 5.5.0.1-backpatch-00002
 baseline: v5.5.0+backpatch.baseline
 fixes:
   - cve: CVE-2026-107725
@@ -10,12 +10,21 @@ fixes:
     basis: backport
     artifacts:
       - com.hazelcast:hazelcast
-    note: New in this release; ported onto 5.5.0; fixed at 5.5.0.1-backpatch-00001 (backpatch-hazelcast@5c293d8).
+    note: Carried from 5.5.0.1-backpatch-00001; ported onto 5.5.0; fixed at 5.5.0.1-backpatch-00001 (backpatch-hazelcast@5c293d8).
+  - cve: CVE-2026-107726
+    upstream_fix_url: https://github.com/hazelcast/hazelcast/compare/17e742200908dfbc16706814e1bc660cea024b12~1...361979da12f18950c24719db832ca6c5e7c0534f
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-107726
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-hazelcast/compare/7aadffe~1...3a7d9f8
+    basis: adapted
+    artifacts:
+      - com.hazelcast:hazelcast
+      - com.hazelcast:hazelcast-spring
+    note: "New in this release; ported onto 5.5.0; fixed at 5.5.0.1-backpatch-00002 (backpatch-hazelcast@7aadffe..3a7d9f8). This patch release adds a configuration API, because upstream fixed CVE-2026-107726 only in 5.7.0 and only together with it: CompactSerializationConfig.setZeroConfigFilter(JavaSerializationFilterConfig), configured as zero-config-filter under compact-serialization in XML, YAML and Spring XML (whitelist and blacklist of class, package and prefix entries, and defaults-disabled), for members and clients. The fix protects without configuration: zero-config (reflective) compact serialization now refuses the JDK packages and a built-in block list of Hazelcast internal classes, and reads data of a refused class as a GenericRecord. The filter is optional; an allow list narrows zero-config compact serialization further, as upstream's advisory recommends. Setting defaults-disabled to true drops the built-in block list of Hazelcast internal classes, and with it the protection; the JDK packages stay refused. hazelcast-spring changes in this release for the new Spring XML element."
 tests:
-  commit: 5c293d848c703212f6acbec05384ede43cd247fb
-  command: mvn -B -T1 -pl hazelcast -am -Dcheckstyle.skip=true -Dspotbugs.skip=true -Dossindex.skip=true -Djacoco.skip=true -Dmaven.javadoc.skip=true -Denforcer.skip=true -Dlicense.skip=true -Dtest=com/hazelcast/security/**/*Test,com/hazelcast/aggregation/**/*Test,com/hazelcast/projection/**/*Test,ClientMapProjectSerializationTest -Dsurefire.failIfNoSpecifiedTests=false -DfailIfNoTests=false -Dmaven.test.failure.ignore=true clean test
+  commit: 3a7d9f8b2d22deda63ffa0b293d0e924dbc65388
+  command: mvn -B -T1 -s -pl hazelcast,hazelcast-spring,hazelcast-spring-tests -am -Dcheckstyle.skip=true -Dspotbugs.skip=true -Dossindex.skip=true -Djacoco.skip=true -Dmaven.javadoc.skip=true -Denforcer.skip=true -Dlicense.skip=true -Dtest=com/hazelcast/security/**/*Test,com/hazelcast/aggregation/**/*Test,com/hazelcast/projection/**/*Test,ClientMapProjectSerializationTest,com/hazelcast/internal/serialization/**/*Test,com/hazelcast/config/**/*Test,com/hazelcast/client/config/**/*Test,TestFullApplicationContext,TestClientApplicationContext -Dsurefire.failIfNoSpecifiedTests=false -DfailIfNoTests=false -Dmaven.test.failure.ignore=true clean test
   runtime: openjdk version 17.0.8.1 2023-08-24 LTS, Apache Maven 3.9.16
-  report: hazelcast-5.5.0.1-backpatch-00001-tests.zip
-  report_sha256: 469172456760733bd1b68ac124d36a212ace7e5cc12f4ea698a9d04c329a83fa
+  report: hazelcast-5.5.0.1-backpatch-00002-tests.zip
+  report_sha256: 251d2b0184d5110e39f1f568fd3e919b3c6ccf6a82a6ac29167c64cee64d272b
   result: pass
-  note: 304 tests at the patch commit, 3 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 17.0.8.1 (Central's 5.5.0 jar names Build-Jdk-Spec 17; its classes match 17.0.8.1's javac, not 17.0.16's). The suite is the hazelcast module's security, aggregation and projection test packages plus ClientMapProjectSerializationTest, not the whole module (several hours).
+  note: 3846 tests at the patch commit, 8 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 17.0.8.1 (Central's 5.5.0 jar names Build-Jdk-Spec 17; its classes match 17.0.8.1's javac, not 17.0.16's). The suite is the hazelcast module's security, aggregation, projection, serialization and config test packages plus ClientMapProjectSerializationTest and hazelcast-spring-tests' TestFullApplicationContext and TestClientApplicationContext, not the whole module (several hours).
