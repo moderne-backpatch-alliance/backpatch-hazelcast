@@ -53,4 +53,24 @@ public class MapPermissionTest
     public void willReturnFalseForNoPermOnIndex() {
         new CheckPermission().of("index").against("read", "create", "put", "intercept").expect(false).run();
     }
+
+    @Test
+    public void willReturnFalseForNoPermOnAggregate() {
+        new CheckPermission().of("aggregate").against("read", "create", "put", "remove", "listen", "lock", "index", "intercept", "destroy", "projection")
+                .expect(false).run();
+    }
+
+    @Test
+    public void willReturnFalseForNoPermOnProjection() {
+        new CheckPermission().of("projection").against("read", "create", "put", "remove", "listen", "lock", "index", "intercept", "destroy", "aggregate")
+                .expect(false).run();
+    }
+
+    @Test
+    public void willReturnTrueForPermOnAggregateAndProjection() {
+        new CheckPermission().of("aggregate").against("aggregate").expect(true).run();
+        new CheckPermission().of("projection").against("projection").expect(true).run();
+        new CheckPermission().of("aggregate").against("all").expect(true).run();
+        new CheckPermission().of("projection").against("all").expect(true).run();
+    }
 }
