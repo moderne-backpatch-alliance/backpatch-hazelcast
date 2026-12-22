@@ -35,7 +35,8 @@ import javax.annotation.processing.Generated;
  */
 @Generated("")
 public final class GeneratedBuildProperties {
-    public static final String VERSION = "${project.version}";
+    // upstream's version: a member cannot parse ours and fails to start
+    public static final String VERSION = "5.5.0";
     public static final String BUILD = "${timestamp}";
     public static final String REVISION = "${git.commit.id.abbrev}";
     public static final String COMMIT_ID = "${git.commit.id}";
