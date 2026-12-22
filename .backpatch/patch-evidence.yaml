@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 4.2.8.1-backpatch-00004
+release: 4.2.8.1-backpatch-00005
 baseline: v4.2.8+backpatch.baseline
 fixes:
   - cve: CVE-2023-33265
@@ -10,7 +10,7 @@ fixes:
     basis: adapted
     artifacts:
       - com.hazelcast:hazelcast
-    note: Carried from 4.2.8.1-backpatch-00001; ported onto 4.2.8; fixed at 4.2.8.1-backpatch-00001 (backpatch-hazelcast@c83bab9..c779b6c).
+    note: Carried from 4.2.8.1-backpatch-00001; a superseded fix, ported onto 4.2.8 at 4.2.8.1-backpatch-00001 (backpatch-hazelcast@c83bab9..c779b6c).
   - cve: CVE-2023-45859
     upstream_fix_url: https://github.com/hazelcast/hazelcast/commit/1eec447afaff529381e8cf8af07b368b2665883c
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2023-45859
@@ -18,7 +18,7 @@ fixes:
     basis: adapted
     artifacts:
       - com.hazelcast:hazelcast
-    note: Carried from 4.2.8.1-backpatch-00002; ported onto 4.2.8; fixed at 4.2.8.1-backpatch-00002 (backpatch-hazelcast@6d47961).
+    note: Carried from 4.2.8.1-backpatch-00002; a superseded fix, ported onto 4.2.8 at 4.2.8.1-backpatch-00002 (backpatch-hazelcast@6d47961).
   - cve: CVE-2023-33264
     upstream_fix_url: https://github.com/hazelcast/hazelcast/commit/1b762d46c7a92660d2189aee25bf7e3702b831a5
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2023-33264
@@ -26,7 +26,7 @@ fixes:
     basis: adapted
     artifacts:
       - com.hazelcast:hazelcast
-    note: Carried from 4.2.8.1-backpatch-00003; ported onto 4.2.8; fixed at 4.2.8.1-backpatch-00003 (backpatch-hazelcast@af895a3).
+    note: Carried from 4.2.8.1-backpatch-00003; a superseded fix, ported onto 4.2.8 at 4.2.8.1-backpatch-00003 (backpatch-hazelcast@af895a3).
   - cve: CVE-2026-107725
     upstream_fix_url: https://github.com/hazelcast/hazelcast/commit/5d68f4828e2a914398a39f12fe11cafd335cefe0
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-107725
@@ -34,12 +34,48 @@ fixes:
     basis: backport
     artifacts:
       - com.hazelcast:hazelcast
-    note: New in this release; ported onto 4.2.8; fixed at 4.2.8.1-backpatch-00004 (backpatch-hazelcast@943ad1f).
+    note: Carried from 4.2.8.1-backpatch-00004; a superseded fix, ported onto 4.2.8 at 4.2.8.1-backpatch-00004 (backpatch-hazelcast@943ad1f).
+  - cve: CVE-2026-107725
+    upstream_fix_url: https://github.com/hazelcast/hazelcast/commit/5d68f4828e2a914398a39f12fe11cafd335cefe0
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-107725
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-hazelcast/commit/a9d9c7d
+    basis: backport
+    artifacts:
+      - com.hazelcast:hazelcast
+      - com.hazelcast:hazelcast-all
+    note: New in this release; ported onto 4.2.8; fixed at 4.2.8.1-backpatch-00005 (backpatch-hazelcast@a9d9c7d).
+  - cve: CVE-2023-33265
+    upstream_fix_url: https://github.com/hazelcast/hazelcast/commit/b00a04a3e8303fd6bafba72b3c0dbaf45bd7e56c
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2023-33265
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-hazelcast/commit/a9d9c7d
+    basis: backport
+    artifacts:
+      - com.hazelcast:hazelcast
+      - com.hazelcast:hazelcast-all
+    note: New in this release; ported onto 4.2.8; fixed at 4.2.8.1-backpatch-00005 (backpatch-hazelcast@a9d9c7d).
+  - cve: CVE-2023-45859
+    upstream_fix_url: https://github.com/hazelcast/hazelcast/commit/1eec447afaff529381e8cf8af07b368b2665883c
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2023-45859
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-hazelcast/commit/a9d9c7d
+    basis: adapted
+    artifacts:
+      - com.hazelcast:hazelcast
+      - com.hazelcast:hazelcast-all
+    note: New in this release; ported onto 4.2.8; fixed at 4.2.8.1-backpatch-00005 (backpatch-hazelcast@a9d9c7d).
+  - cve: CVE-2023-33264
+    upstream_fix_url: https://github.com/hazelcast/hazelcast/commit/1b762d46c7a92660d2189aee25bf7e3702b831a5
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2023-33264
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-hazelcast/commit/a9d9c7d
+    basis: adapted
+    artifacts:
+      - com.hazelcast:hazelcast
+      - com.hazelcast:hazelcast-all
+    note: New in this release; ported onto 4.2.8; fixed at 4.2.8.1-backpatch-00005 (backpatch-hazelcast@a9d9c7d).
 tests:
-  commit: 943ad1f9dc1b0ad0c57d5976a31b582bacc5c326
+  commit: a9d9c7d116932144a501bc791d0430eb21e4646d
   command: mvn -B -T1 -pl hazelcast -am -Dossindex.skip=true -Dmaven.git.commit.id.plugin.version=4.0.5 -Dmaven.gitcommitid.skip=true -Dtest=com/hazelcast/security/**/*Test,com/hazelcast/client/protocol/**/*Test,com/hazelcast/client/impl/protocol/**/*Test,com/hazelcast/config/ConfigXmlGenerator*Test,com/hazelcast/client/aggregation/**/*Test,com/hazelcast/client/projection/**/*Test,com/hazelcast/client/cache/**/*Test,com/hazelcast/client/map/**/*Test,ExecutorServiceMessageTaskPermissionTest,DurableExecutorMessageTaskPermissionTest,ExecutorServicePermissionTest,DurableExecutorServicePermissionTest,ActionConstantsTest -Dsurefire.failIfNoSpecifiedTests=false -DfailIfNoTests=false -Dmaven.test.failure.ignore=true clean test
   runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
-  report: hazelcast-4.2.8.1-backpatch-00004-tests.zip
-  report_sha256: f4392140b514ac1910c5f50b8a1a47b1ac93d2b9bc9f13a79638cb8ad631842a
+  report: hazelcast-4.2.8.1-backpatch-00005-tests.zip
+  report_sha256: f0122fd2b2206f24059c9686140e32cb63fb37b1e563a70f2dbc129fb08957cf
   result: pass
-  note: 2589 tests at the patch commit, 124 of them skipped by the suite, 0 failed, 0 errors. Central's hazelcast 4.2.8 sources jar carries shade-relocated sources (jackson, snakeyaml) that are not in the tree, as at 00001.
+  note: "2589 tests at the patch commit, 124 of them skipped by the suite, 0 failed, 0 errors. The suite runs at version 4.2.8, where the fault this release repairs cannot show: earlier releases of this line wrote their own version in the build properties, and a member of them does not start. So a member, a client, and a cluster of one upstream 4.2.8 member and one of this release were also started from jars built at this release's version: all start, and with the line's previous release the same test fails. hazelcast-all, which holds a copy of hazelcast, is built from the same commit; the same start test ran on it. Central's hazelcast 4.2.8 sources jar carries shade-relocated sources (jackson, snakeyaml) that are not in the tree, as at 00001."
