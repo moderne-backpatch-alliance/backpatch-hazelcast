@@ -32,7 +32,8 @@ package com.hazelcast.instance;
  *
  */
 public final class GeneratedBuildProperties {
-    public static final String VERSION = "${project.version}";
+    // upstream's version: a member cannot parse ours and fails to start
+    public static final String VERSION = "3.12.13";
     public static final String BUILD = "${timestamp}";
     public static final String REVISION = "${git.commit.id.abbrev}";
     public static final String DISTRIBUTION = "${hazelcast.distribution}";
