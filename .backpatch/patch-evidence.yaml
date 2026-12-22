@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 3.12.13.1-backpatch-00002
+release: 3.12.13.1-backpatch-00003
 baseline: v3.12.13+backpatch.baseline
 fixes:
   - cve: CVE-2023-33265
@@ -10,7 +10,7 @@ fixes:
     basis: adapted
     artifacts:
       - com.hazelcast:hazelcast
-    note: Carried from 3.12.13.1-backpatch-00001; a superseded fix, ported onto 3.12.13 at 3.12.13.1-backpatch-00001 (backpatch-hazelcast@ef0fc94..06adbde).
+    note: Carried from 3.12.13.1-backpatch-00001; ported onto 3.12.13; fixed at 3.12.13.1-backpatch-00001 (backpatch-hazelcast@ef0fc94..06adbde).
   - cve: CVE-2023-45859
     upstream_fix_url: https://github.com/hazelcast/hazelcast/commit/1eec447afaff529381e8cf8af07b368b2665883c
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2023-45859
@@ -19,7 +19,7 @@ fixes:
     artifacts:
       - com.hazelcast:hazelcast
       - com.hazelcast:hazelcast-all
-    note: New in this release; ported onto 3.12.13; fixed at 3.12.13.1-backpatch-00002 (backpatch-hazelcast@e319ea0..a9876e2).
+    note: Carried from 3.12.13.1-backpatch-00002; ported onto 3.12.13; fixed at 3.12.13.1-backpatch-00002 (backpatch-hazelcast@e319ea0..a9876e2).
   - cve: CVE-2023-33265
     upstream_fix_url: https://github.com/hazelcast/hazelcast/commit/b00a04a3e8303fd6bafba72b3c0dbaf45bd7e56c
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2023-33265
@@ -28,12 +28,21 @@ fixes:
     artifacts:
       - com.hazelcast:hazelcast
       - com.hazelcast:hazelcast-all
-    note: New in this release; ported onto 3.12.13; fixed at 3.12.13.1-backpatch-00002 (backpatch-hazelcast@e319ea0..a9876e2).
+    note: Carried from 3.12.13.1-backpatch-00002; ported onto 3.12.13; fixed at 3.12.13.1-backpatch-00002 (backpatch-hazelcast@e319ea0..a9876e2).
+  - cve: CVE-2026-107725
+    upstream_fix_url: https://github.com/hazelcast/hazelcast/commit/5d68f4828e2a914398a39f12fe11cafd335cefe0
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-107725
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-hazelcast/compare/71c898e~1...fb96de9
+    basis: backport
+    artifacts:
+      - com.hazelcast:hazelcast
+      - com.hazelcast:hazelcast-all
+    note: New in this release; ported onto 3.12.13; fixed at 3.12.13.1-backpatch-00003 (backpatch-hazelcast@71c898e..fb96de9).
 tests:
-  commit: a9876e2ed42eabca2b95e0b07bf8560e100214c8
+  commit: fb96de9574f10edd7757b484d78459d9f1499344
   command: mvn -B -T1 -pl hazelcast -am -Dossindex.skip=true -Dmaven.gitcommitid.skip=true -Dtest=com/hazelcast/security/**/*Test,com/hazelcast/client/protocol/**/*Test,com/hazelcast/client/impl/protocol/**/*Test,com/hazelcast/executor/**/*Test,com/hazelcast/durableexecutor/**/*Test,ExecutorServiceMessageTaskPermissionTest,DurableExecutorMessageTaskPermissionTest,ExecutorServicePermissionTest,DurableExecutorServicePermissionTest,ActionConstantsTest -Dsurefire.failIfNoSpecifiedTests=false -DfailIfNoTests=false -Dmaven.test.failure.ignore=true clean test
   runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
-  report: hazelcast-3.12.13.1-backpatch-00002-tests.zip
-  report_sha256: e91ae58191547a61e14997f2ed5f6a852c60a50333b881e445f9caa68dd33671
+  report: hazelcast-3.12.13.1-backpatch-00003-tests.zip
+  report_sha256: 7fe681ac2fe7849bec306792830df865e99a61856981db53e779f7f9858d1ad6
   result: pass
-  note: "380 tests at the patch commit, 0 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 8.0.382 (Central's hazelcast-3.12.13.jar has Java 8 class files, Build-Jdk 1.8.0_222), Maven. The suite runs at version 3.12.13, where a fault of 3.12.13.1-backpatch-00001 cannot show: it wrote its own version in the build properties, and a member of it does not start. So a member, a client, and a cluster of one upstream 3.12.13 member and one of this release were also started from jars built at this release's version: all start, and with 3.12.13.1-backpatch-00001 the same test fails. hazelcast-all, which holds a copy of hazelcast, is built from the same commit; the same start test ran on it."
+  note: "383 tests at the patch commit, 0 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 8.0.382 (Central's hazelcast-3.12.13.jar has Java 8 class files, Build-Jdk 1.8.0_222), Maven. The suite runs at version 3.12.13, where a fault of 3.12.13.1-backpatch-00001 cannot show: it wrote its own version in the build properties, and a member of it does not start. So a member, a client, and a cluster of one upstream 3.12.13 member and one of this release were also started from jars built at this release's version: all start, and with 3.12.13.1-backpatch-00001 the same test fails. hazelcast-all, which holds a copy of hazelcast, is built from the same commit; the same start test ran on it."
