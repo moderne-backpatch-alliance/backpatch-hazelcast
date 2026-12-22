@@ -27,4 +27,6 @@ import com.hazelcast.spi.ProxyService;
 public interface InternalProxyService extends ProxyService {
 
     void destroyLocalDistributedObject(String serviceName, String name, boolean fireEvent);
+
+    boolean existsDistributedObject(String serviceName, String objectId);
 }
