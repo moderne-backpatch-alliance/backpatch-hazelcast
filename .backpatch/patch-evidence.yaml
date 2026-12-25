@@ -1,0 +1,21 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 5.3.8.1-backpatch-00001
+baseline: v5.3.8+backpatch.baseline
+fixes:
+  - cve: CVE-2026-107725
+    upstream_fix_url: https://github.com/hazelcast/hazelcast/commit/5d68f4828e2a914398a39f12fe11cafd335cefe0
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-107725
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-hazelcast/compare/7adc1f6~1...f929af2
+    basis: backport
+    artifacts:
+      - com.hazelcast:hazelcast
+    note: New in this release; ported onto 5.3.8; fixed at 5.3.8.1-backpatch-00001 (backpatch-hazelcast@7adc1f6..f929af2).
+tests:
+  commit: f929af2d30c9054389aed1ff6dbc50167112ac31
+  command: mvn -B -T1 -s -pl hazelcast,hazelcast-spring,hazelcast-spring-tests -am -Dcheckstyle.skip=true -Dspotbugs.skip=true -Dossindex.skip=true -Djacoco.skip=true -Dmaven.javadoc.skip=true -Denforcer.skip=true -Dlicense.skip=true -Dtest=com/hazelcast/security/**/*Test,com/hazelcast/aggregation/**/*Test,com/hazelcast/projection/**/*Test,ClientMapProjectSerializationTest,com/hazelcast/internal/serialization/**/*Test,com/hazelcast/config/**/*Test,com/hazelcast/client/config/**/*Test,TestFullApplicationContext,TestClientApplicationContext -Dsurefire.failIfNoSpecifiedTests=false -DfailIfNoTests=false -Dmaven.test.failure.ignore=true clean test
+  runtime: OpenJDK 1.8.0_382 (Zulu), Apache Maven 3.9.16
+  report: hazelcast-5.3.8.1-backpatch-00001-tests.zip
+  report_sha256: c87f3627708ae957dd534d2ba89e1a85b2f99c47f7cdad100e4bdf06e569b85b
+  result: pass
+  note: "3641 tests at the patch commit, 28 of them skipped by the suite, 0 failed, 0 errors. 2 of 10 of CVE-2026-107725's tests fail without the fix and pass with it (MapPermissionTest#willReturnFalseForNoPermOnAggregate, MapPermissionTest#willReturnFalseForNoPermOnProjection). Built and tested on OpenJDK 1.8.0_382 (Zulu), Apache Maven 3.9.16. The first counter also keeps upstream's version, 5.3.8, in the build properties: a member parses it when it starts and would not start with ours. The suite is the hazelcast module's security, aggregation, projection, serialization and config test packages plus ClientMapProjectSerializationTest and hazelcast-spring-tests' TestFullApplicationContext and TestClientApplicationContext, not the whole module (several hours)."
