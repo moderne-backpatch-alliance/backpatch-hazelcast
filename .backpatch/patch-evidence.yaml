@@ -1,0 +1,22 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 4.1.10.1-backpatch-00001
+baseline: v4.1.10+backpatch.baseline
+fixes:
+  - cve: CVE-2023-33264
+    upstream_fix_url: https://github.com/hazelcast/hazelcast/commit/1b762d46c7a92660d2189aee25bf7e3702b831a5
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2023-33264
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-hazelcast/compare/2ea9963~1...df62fa9
+    basis: adapted
+    artifacts:
+      - com.hazelcast:hazelcast
+      - com.hazelcast:hazelcast-all
+    note: New in this release; ported onto 4.1.10; fixed at 4.1.10.1-backpatch-00001 (backpatch-hazelcast@2ea9963..df62fa9).
+tests:
+  commit: df62fa97aa3e2c8daf8ad2d654a15ad6a622ae48
+  command: mvn -B -T1 -pl hazelcast -am -Dossindex.skip=true -Dmaven.git.commit.id.plugin.version=4.0.5 -Dmaven.gitcommitid.skip=true -Dtest=com/hazelcast/security/**/*Test,com/hazelcast/client/protocol/**/*Test,com/hazelcast/client/impl/protocol/**/*Test,com/hazelcast/config/ConfigXmlGenerator*Test,com/hazelcast/client/aggregation/**/*Test,com/hazelcast/client/projection/**/*Test,com/hazelcast/client/cache/**/*Test,com/hazelcast/client/map/**/*Test,ExecutorServiceMessageTaskPermissionTest,DurableExecutorMessageTaskPermissionTest,ExecutorServicePermissionTest,DurableExecutorServicePermissionTest,ActionConstantsTest -Dsurefire.failIfNoSpecifiedTests=false -DfailIfNoTests=false -Dmaven.test.failure.ignore=true clean test
+  runtime: OpenJDK 1.8.0_382 (Zulu), Apache Maven 3.9.16
+  report: hazelcast-4.1.10.1-backpatch-00001-tests.zip
+  report_sha256: 2e9e6e29ac7f06f94184b48d226603684802d8b93701719cd68382cffc6b6f59
+  result: pass
+  note: "2352 tests at the patch commit, 124 of them skipped by the suite, 0 failed, 0 errors. 1 of 84 of CVE-2023-33264's tests fail without the fix and pass with it (ConfigXmlGeneratorTest#testIfSensitiveDataIsMasked_whenMaskingEnabled).this suite ran in full on Linux aarch64 at the fix's commit, December 2026 Built and tested on OpenJDK 1.8.0_382 (Zulu), Apache Maven 3.9.16. The first counter also keeps upstream's version, 4.1.10, in the build properties: a member parses it when it starts and would not start with ours. hazelcast-all, which holds a copy of hazelcast, is built from the same commit. The suite is the hazelcast module's security, client protocol, client cache, client map, aggregation, projection and executor permission tests and the config generator tests, not the whole module (several hours)."
